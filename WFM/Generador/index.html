@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Generador de Tablas desde Excel</title>
+<link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+<main class="container">
+<h1>Generador de Tablas desde Excel</h1>
+<p class="subtitle">Sube uno o varios archivos .xlsx, calcula totales y exporta a Excel, PNG o PDF.</p>
+
+<section class="controls">
+<input type="file" id="excelFiles" accept=".xlsx,.xls" multiple />
+<button id="btnProcesar" type="button">Procesar archivos</button>
+</section>
+
+<section class="actions">
+<button id="btnExportExcel" type="button" disabled>Descargar Excel (.xlsx)</button>
+<button id="btnExportPng" type="button" disabled>Exportar Imagen (.png)</button>
+<button id="btnExportPdf" type="button" disabled>Exportar PDF (.pdf)</button>
+</section>
+
+<section id="status" class="status">Esperando archivos...</section>
+
+<!-- Área que se captura para PNG / PDF -->
+<section id="capture-area" class="preview-box">
+<div id="table-container"></div>
+</section>
+</main>
+
+<!-- Librerías vía CDN (sin instalaciones en el equipo del usuario) -->
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="./app/app.js"></script>
+</body>
+</html>
